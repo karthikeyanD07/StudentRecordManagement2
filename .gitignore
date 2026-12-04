@@ -1,0 +1,36 @@
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/coverage/
+**/TestResults/
+*.user
+*.suo
+*.cache
+*.log
+*.trx
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+*.pfx
+*.p12
+*.key
+*.pem
+*.db
+*.mdf
+*.ldf
+verification-summary.json
+Assignment2_StudentManagement_Complete.zip
+
+# Local development configuration
+backend/StudentManagement.Api/appsettings.Development.json
+
+# Local backup and pending checksum manifest
+frontend-redesign-backup-*/
+MANIFEST.sha256
+
+# Local backup and pending checksum manifest
+frontend-redesign-backup-*/
+MANIFEST.sha256

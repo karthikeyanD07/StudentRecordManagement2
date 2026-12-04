@@ -1,0 +1,1 @@
+module.exports={testEnvironment:'jsdom',setupFilesAfterEnv:['<rootDir>/src/test/setup.js'],moduleNameMapper:{'^axios$':require.resolve('axios')}};

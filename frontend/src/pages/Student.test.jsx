@@ -1,0 +1,2 @@
+import React from 'react';import{render,screen}from'@testing-library/react';import{Record}from'./Student';
+test('renders only the supplied student record fields',()=>{render(<Record record={{name:'Asha',studentNumber:'STU-1001',email:'asha@example.test',department:'Computer Science',program:'B.E.',yearOfStudy:2}}/>);expect(screen.getByRole('heading',{name:'Asha'})).toBeInTheDocument();expect(screen.getByText('STU-1001')).toBeInTheDocument();expect(screen.getByText('Computer Science')).toBeInTheDocument()});

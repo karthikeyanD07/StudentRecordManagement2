@@ -1,0 +1,18 @@
+using Microsoft.EntityFrameworkCore;
+using StudentManagement.Domain;
+using StudentManagement.Infrastructure.Persistence;
+namespace StudentManagement.Infrastructure.Persistence.Migrations;
+public sealed partial class InitialCreate
+{
+ protected override void BuildTargetModel(ModelBuilder modelBuilder)
+ {
+  modelBuilder.HasAnnotation("ProductVersion","10.0.0");
+  modelBuilder.Entity<UserAccount>(e=>{e.Property(x=>x.Id).HasColumnType("bigint").ValueGeneratedOnAdd().UseIdentityColumn();e.Property(x=>x.Name).HasMaxLength(100).IsRequired();e.Property(x=>x.DateOfBirth).HasColumnType("date");e.Property(x=>x.Designation).HasMaxLength(20).IsRequired();e.Property(x=>x.Email).HasMaxLength(254).IsRequired();e.Property(x=>x.NormalizedEmail).HasMaxLength(254).IsRequired();e.Property(x=>x.PasswordHash).HasMaxLength(512).IsRequired();e.Property(x=>x.IsActive).HasColumnType("bit");e.Property(x=>x.CreatedAtUtc).HasColumnType("datetime2");e.Property(x=>x.UpdatedAtUtc).HasColumnType("datetime2");e.HasKey(x=>x.Id);e.HasIndex(x=>x.NormalizedEmail).IsUnique();e.ToTable("UserAccounts",t=>t.HasCheckConstraint("CK_UserAccounts_Designation","[Designation] IN ('Student','Teacher')"));});
+  modelBuilder.Entity<StudentRecord>(e=>{e.Property(x=>x.Id).HasColumnType("bigint").ValueGeneratedOnAdd().UseIdentityColumn();e.Property(x=>x.UserAccountId).HasColumnType("bigint");e.Property(x=>x.StudentNumber).HasMaxLength(30).IsRequired();e.Property(x=>x.NormalizedStudentNumber).HasMaxLength(30).IsRequired();e.Property(x=>x.Department).HasMaxLength(100).IsRequired();e.Property(x=>x.Program).HasMaxLength(100).IsRequired();e.Property(x=>x.YearOfStudy).HasColumnType("int");e.Property(x=>x.CreatedAtUtc).HasColumnType("datetime2");e.Property(x=>x.UpdatedAtUtc).HasColumnType("datetime2");e.HasKey(x=>x.Id);e.HasIndex(x=>x.UserAccountId).IsUnique();e.HasIndex(x=>x.NormalizedStudentNumber).IsUnique();e.ToTable("StudentRecords",t=>t.HasCheckConstraint("CK_StudentRecords_YearOfStudy","[YearOfStudy] BETWEEN 1 AND 20"));});
+  modelBuilder.Entity<TeacherInvitation>(e=>{e.Property(x=>x.Id).HasColumnType("bigint").ValueGeneratedOnAdd().UseIdentityColumn();e.Property(x=>x.TokenHash).HasColumnType("varbinary(32)").HasMaxLength(32).IsRequired();e.Property(x=>x.CreatedByUserId).HasColumnType("bigint");e.Property(x=>x.CreatedAtUtc).HasColumnType("datetime2");e.Property(x=>x.ExpiresAtUtc).HasColumnType("datetime2");e.Property(x=>x.ConsumedAtUtc).HasColumnType("datetime2");e.Property(x=>x.RevokedAtUtc).HasColumnType("datetime2");e.HasKey(x=>x.Id);e.HasIndex(x=>x.TokenHash).IsUnique();e.HasIndex(x=>x.CreatedByUserId);e.ToTable("TeacherInvitations");});
+  modelBuilder.Entity<RevokedSession>(e=>{e.Property(x=>x.Id).HasColumnType("bigint").ValueGeneratedOnAdd().UseIdentityColumn();e.Property(x=>x.Jti).HasMaxLength(64).IsRequired();e.Property(x=>x.UserAccountId).HasColumnType("bigint");e.Property(x=>x.ExpiresAtUtc).HasColumnType("datetime2");e.Property(x=>x.RevokedAtUtc).HasColumnType("datetime2");e.HasKey(x=>x.Id);e.HasIndex(x=>x.Jti).IsUnique();e.HasIndex(x=>x.UserAccountId);e.HasIndex(x=>x.ExpiresAtUtc);e.ToTable("RevokedSessions");});
+  modelBuilder.Entity<StudentRecord>().HasOne(x=>x.UserAccount).WithOne(x=>x.StudentRecord).HasForeignKey<StudentRecord>(x=>x.UserAccountId).OnDelete(DeleteBehavior.Restrict);
+  modelBuilder.Entity<TeacherInvitation>().HasOne(x=>x.CreatedBy).WithMany().HasForeignKey(x=>x.CreatedByUserId).OnDelete(DeleteBehavior.Restrict);
+  modelBuilder.Entity<RevokedSession>().HasOne(x=>x.UserAccount).WithMany(x=>x.RevokedSessions).HasForeignKey(x=>x.UserAccountId).OnDelete(DeleteBehavior.Restrict);
+ }
+}
